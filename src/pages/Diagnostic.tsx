@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { LogoMark } from '../components/Graphics'
 import { LeadGateModal } from '../components/LeadGateModal'
+import { Monique } from '../components/Monique'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type LucideIcon = ComponentType<any>
@@ -279,6 +280,14 @@ function WhyThis({ text }: { text: string }) {
 function StepShell({ eyebrow, title, subtitle, children, stepN }: { eyebrow: string; title: string; subtitle: string; children: ReactNode; stepN?: number }) {
   return (
     <div>
+      <div className="flex items-center gap-2.5 mb-4">
+        <Monique pose="monique-avatar" trigger="mount" className="w-11 h-11 shrink-0" imgClassName="w-11 h-auto" />
+        {stepN === 1 && (
+          <span className="relative text-sm text-navy bg-white border border-line rounded-xl rounded-bl-sm px-3 py-1.5 shadow-sm">
+            Je suis Monique, on fait le point ensemble.
+          </span>
+        )}
+      </div>
       {stepN != null ? (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sun/20 text-navy text-[11px] font-bold mb-3 border border-sun/40">
           <span className="w-4 h-4 rounded-full bg-sun flex items-center justify-center text-navy text-[9px] font-black leading-none shrink-0">{stepN}</span>
@@ -427,7 +436,15 @@ function ResultScreen({ state, onRestart }: { state: DiagState; onRestart: () =>
             <div className="rounded-2xl overflow-hidden shadow-card border" style={{ borderColor: band.ring }}>
               <div className="h-1.5" style={{ background: band.color }} />
               <div className="px-6 py-8 bg-white">
-                <BigScore pct={pct} color={band.color} band={band} />
+                <div className="flex items-center gap-5">
+                  <div className="flex-1 min-w-0"><BigScore pct={pct} color={band.color} band={band} /></div>
+                  <Monique
+                    pose={pct <= 40 ? 'monique-resultat-ok' : 'monique-resultat-attention'}
+                    trigger="mount"
+                    className="hidden sm:block w-24 lg:w-28 shrink-0"
+                    imgClassName="w-full h-auto"
+                  />
+                </div>
               </div>
             </div>
           </Item>

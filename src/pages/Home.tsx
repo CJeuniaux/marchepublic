@@ -8,6 +8,7 @@ import {
 import { Link } from 'react-router-dom'
 import { LogoMark, StepGlyph, Signpost } from '../components/Graphics'
 import { BetaBadge } from '../components/premium/BetaBanner'
+import { Monique } from '../components/Monique'
 import { useAuth } from '../context/AuthContext'
 
 const NOMAD_URL = 'https://nomadimpact.org'
@@ -211,7 +212,10 @@ function HowSection({ onStart }: { onStart: () => void }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <Eyebrow>Comment ça marche</Eyebrow>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-navy text-balance">Comment ça se passe</h2>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <Monique pose="monique-etapes" className="w-12 sm:w-16 shrink-0" imgClassName="w-full h-auto" />
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy text-balance">Comment ça se passe</h2>
+          </div>
           <p className="mt-3 text-slate">Quelques questions, un résultat. Le parcours suit la logique des critères belges : structure, financement, montant.</p>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-6">
@@ -470,11 +474,14 @@ function AudienceSection({ onStart }: { onStart: () => void }) {
   return (
     <section id="pour-qui" className="bg-sable py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <Reveal className="max-w-2xl mb-12">
-          <Eyebrow>Pour qui</Eyebrow>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-navy text-balance">Conçu pour celles et ceux qui font tourner le secteur</h2>
-          <p className="mt-3 text-slate">Si vous gérez une structure qui reçoit des fonds publics ou collabore avec des organismes publics, ce diagnostic est fait pour vous.</p>
-        </Reveal>
+        <div className="flex items-end justify-between gap-6 mb-12">
+          <Reveal className="max-w-2xl">
+            <Eyebrow>Pour qui</Eyebrow>
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-navy text-balance">Conçu pour celles et ceux qui font tourner le secteur</h2>
+            <p className="mt-3 text-slate">Si vous gérez une structure qui reçoit des fonds publics ou collabore avec des organismes publics, ce diagnostic est fait pour vous.</p>
+          </Reveal>
+          <Monique pose="monique-public" className="hidden md:block w-28 lg:w-36 shrink-0" imgClassName="w-full h-auto scale-x-[-1]" />
+        </div>
         <div className="grid md:grid-cols-3 gap-5">
           {AUDIENCE_PROFILES.map((a, i) => (
             <Reveal key={a.key} delay={i * 0.1}>
@@ -537,7 +544,8 @@ function BottomCTA({ onStart }: { onStart: () => void }) {
             </Reveal>
           ))}
         </div>
-        <Reveal className="flex flex-col sm:flex-row gap-3 justify-center">
+        <Reveal className="flex flex-col sm:flex-row items-center gap-4 justify-center">
+          <Monique pose="monique-cta" className="w-20 sm:w-24 shrink-0" imgClassName="w-full h-auto" />
           <button onClick={onStart} className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-coral text-white font-semibold hover:brightness-105 transition-all shadow-coral active:scale-[0.98]">
             Faire le diagnostic <ArrowRight className="w-4 h-4" />
           </button>

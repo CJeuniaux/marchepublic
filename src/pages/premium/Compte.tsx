@@ -9,6 +9,7 @@ import { LIBELLE_ETAPE } from '../../lib/premium-types'
 import { DEMO_EMAILS } from '../../lib/premium-constants'
 import { isAdmin } from '../../lib/admin'
 import { BetaBadge } from '../../components/premium/BetaBanner'
+import { Monique } from '../../components/Monique'
 import { seedDemoAccount } from '../../lib/seed'
 import { useState } from 'react'
 
@@ -98,6 +99,7 @@ export function Compte() {
           <p className="text-slate text-sm">Chargement…</p>
         ) : marches.length === 0 ? (
           <div className="bg-white rounded-2xl border border-line p-10 text-center shadow-card">
+            <Monique pose="monique-compte" trigger="mount" className="w-28 mx-auto mb-4" imgClassName="w-full h-auto" />
             <p className="text-navy font-semibold mb-1">Aucun marché public pour l'instant</p>
             <p className="text-slate text-sm">Créez votre premier marché public pour générer vos documents.</p>
           </div>
